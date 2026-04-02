@@ -48,4 +48,214 @@ border:none;
 </div>
 
 </body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>MxM BestPrice</title>
+
+<style>
+
+body{
+font-family:Arial;
+margin:0;
+background:#f5f5f5;
+text-align:center;
+}
+
+nav{
+background:black;
+padding:15px;
+}
+
+nav h1{
+color:white;
+margin:0;
+}
+
+.hero{
+background:#111;
+color:white;
+padding:60px;
+}
+
+.product{
+background:white;
+margin:20px auto;
+padding:20px;
+width:320px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,.2);
+}
+
+img{
+width:250px;
+border-radius:10px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+}
+
+button{
+background:black;
+color:white;
+padding:10px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+.cart{
+background:white;
+margin:20px auto;
+padding:20px;
+width:320px;
+border-radius:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1>🛒 MxM BestPrice</h1>
+</nav>
+
+<div class="hero">
+<h2>Bienvenue chez MxM BestPrice</h2>
+<p>
+Appareils électroniques • Électroménagers •
+Accessoires pour peau • Vêtements
+</p>
+</div>
+
+<!-- SPEAKER -->
+<div class="product">
+<img src="speaker.jpg">
+<h3>AIWA Bluetooth Speaker</h3>
+<p class="price">100 $</p>
+
+<input type="number" id="q1" value="1" min="1">
+
+<button onclick="addToCart('AIWA Speaker',100,'q1')">
+Ajouter au panier
+</button>
+</div>
+
+<!-- PARFUM -->
+<div class="product">
+<img src="clubdenuit.jpg">
+<h3>Parfum Club de Nuit</h3>
+<p class="price">2700 HTG</p>
+
+<input type="number" id="q2" value="1" min="1">
+
+<button onclick="addToCart('Club de Nuit',2700,'q2')">
+Ajouter au panier
+</button>
+</div>
+
+<!-- COFFEE MAKER -->
+<div class="product">
+<img src="coffeemaker.jpg">
+<h3>Coffee Maker</h3>
+<p class="price">85 $</p>
+
+<input type="number" id="q3" value="1" min="1">
+
+<button onclick="addToCart('Coffee Maker',85,'q3')">
+Ajouter au panier
+</button>
+</div>
+
+<!-- PANIER -->
+<div class="cart">
+
+<h2>Panier</h2>
+<ul id="cartItems"></ul>
+
+<h3>Total : <span id="total">0</span></h3>
+
+<h3>Livraison</h3>
+<input id="name" placeholder="Nom"><br>
+<input id="phone" placeholder="Téléphone"><br>
+<input id="address" placeholder="Adresse"><br>
+
+<p><b>Paiement disponible :</b></p>
+
+<p>💳 MonCash : 31271296</p>
+<p>💳 NatCash : 41016472</p>
+
+<button onclick="order()">Commander via WhatsApp</button>
+
+</div>
+
+<script>
+
+let cart=[];
+
+function addToCart(name,price,id){
+
+let qty=document.getElementById(id).value;
+
+cart.push({
+name:name,
+price:price,
+qty:qty
+});
+
+displayCart();
+}
+
+function displayCart(){
+
+let list=document.getElementById("cartItems");
+list.innerHTML="";
+
+let total=0;
+
+cart.forEach(item=>{
+
+let subtotal=item.price*item.qty;
+total+=subtotal;
+
+let li=document.createElement("li");
+li.textContent=item.name+" x"+item.qty+" = "+subtotal;
+list.appendChild(li);
+
+});
+
+document.getElementById("total").textContent=total;
+}
+
+function order(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let address=document.getElementById("address").value;
+
+let message="🧾 Commande MxM BestPrice%0A";
+
+cart.forEach(item=>{
+message+=item.name+" x"+item.qty+
+" = "+(item.price*item.qty)+"%0A";
+});
+
+message+="%0AClient: "+name;
+message+="%0ATel: "+phone;
+message+="%0AAdresse: "+address;
+
+window.open(
+"https://wa.me/50931271296?text="+message
+);
+}
+
+</script>
+
+</body>
 </html>
